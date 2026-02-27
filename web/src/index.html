@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Random Number Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="main-card">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="leaderboard-box">
+            <h3>🏆 Leaderboard</h3>
+            <ul id="leaderboard">
+                <!-- Firebase se data aayega -->
+            </ul>
+        </div>
+
+        <!-- LOGIN BUTTON -->
+        <button class="login-btn" onclick="googleLogin()">
+            Login with Google
+        </button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+
+        <!-- LEFT SIDE -->
+        <div class="left">
+            <h3>📜 Last 5 Numbers</h3>
+            <ul id="history">
+                <!-- JS se fill hoga -->
+            </ul>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="right">
+            <h1>🎲 Random Number Generator</h1>
+
+            <div id="output" class="number">000</div>
+
+            <label style="font-size:14px;">Speed</label>
+            <input type="range" id="speed" min="60" max="300" value="120">
+
+            <div class="btn-group">
+                <button onclick="generateRandom()">Generate</button>
+                <button class="reset" onclick="resetNumber()">Reset</button>
+            </div>
+
+            <p id="prediction">🤖 AI Prediction will appear here</p>
+            <p id="stats"></p>
+        </div>
+
+    </div>
+</div>
+
+<!-- 🔥 IMPORTANT: Firebase MUST be module -->
+<script type="module" src="firebase.js"></script>
+
+<!-- Normal JS -->
+<script src="app.js"></script>
+
+</body>
+</html>

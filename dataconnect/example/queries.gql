@@ -1,0 +1,43 @@
+mutation CreateCommunity($name: String!, $description: String!, $imageUrl: String) @auth(level: USER) {
+  community_insert(data: {
+    name: $name,
+    description: $description,
+    imageUrl: $imageUrl,
+    createdAt_expr: "request.time"
+  })
+}
+
+query ListPublicEvents @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public") {
+  events(where: {isPublic: {eq: true}}) {
+    id
+    name
+    date
+    time
+    location
+    description
+    imageUrl
+  }
+}
+
+mutation JoinCommunity($communityId: UUID!) @auth(level: USER) {
+  communityMembership_insert(data: {
+    communityId: $communityId,
+    userId_expr: "auth.uid",
+    joinedAt_expr: "request.time"
+  })
+}
+
+query GetMyInvitations @auth(level: USER) {
+  invitations(where: {inviteeId: {eq_expr: "auth.uid"}}) {
+    id
+    event {
+      id
+      name
+      date
+      time
+      location
+    }
+    status
+    respondedAt
+  }
+}

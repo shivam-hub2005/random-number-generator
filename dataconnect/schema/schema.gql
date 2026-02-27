@@ -1,0 +1,41 @@
+type User @table {
+  username: String!
+  email: String!
+  createdAt: Timestamp!
+  displayName: String
+  bio: String
+  profilePictureUrl: String
+}
+
+type Event @table {
+  creator: User!
+  name: String!
+  date: Date!
+  time: String!
+  location: String!
+  createdAt: Timestamp!
+  description: String
+  imageUrl: String
+  isPublic: Boolean
+}
+
+type Invitation @table {
+  invitee: User!
+  event: Event!
+  status: String!
+  createdAt: Timestamp!
+  respondedAt: Timestamp
+}
+
+type Community @table {
+  name: String!
+  createdAt: Timestamp!
+  description: String
+  imageUrl: String
+}
+
+type CommunityMembership @table(key: ["user", "community"]) {
+  user: User!
+  community: Community!
+  joinedAt: Timestamp!
+}
